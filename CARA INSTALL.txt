@@ -1,0 +1,129 @@
+========================================================================
+           PANDUAN INSTALASI & PENGGUNAAN TELEGRAM AI BOT
+                 Powered by Google Gemini & Aiogram
+========================================================================
+
+DESKRIPSI
+---------
+Bot Telegram cerdas yang dapat membaca teks, menganalisa dokumen (PDF/TXT),
+dan melihat gambar. Mendukung fitur memori percakapan, mode Private/Public,
+dan penggantian model AI (Flash vs Lite).
+
+
+[ BAGIAN 1 ] : PERSYARATAN SISTEM (REQUIREMENTS)
+------------------------------------------------------------------------
+Sebelum memulai, pastikan perangkat/VPS Anda memiliki:
+
+1. Python Versi 3.10 atau lebih baru.
+2. Koneksi Internet stabil.
+3. Token Bot Telegram (Dapat dari @BotFather).
+4. API Key Google Gemini (Dapat dari aistudio.google.com).
+5. User ID Telegram Anda (Dapat dari @userinfobot).
+
+
+[ BAGIAN 2 ] : INSTALASI (SETUP)
+------------------------------------------------------------------------
+
+Langkah 1: Siapkan Folder Project
+   Buat folder baru dan masuk ke dalamnya melalui terminal/CMD.
+
+Langkah 2: Buat Virtual Environment (Sangat Disarankan)
+   Agar library tidak berantakan di sistem utama.
+   
+   $ python -m venv venv
+   
+   # Untuk Aktifkan (Windows):
+   $ .\venv\Scripts\activate
+   
+   # Untuk Aktifkan (Linux/Mac):
+   $ source venv/bin/activate
+
+Langkah 3: Install Library Dependencies
+   Pastikan file 'requirements.txt' sudah ada, lalu jalankan:
+
+   $ pip install -r requirements.txt
+
+Langkah 4: Konfigurasi Environment (.env)
+   Buat file bernama '.env' (tanpa tanda kutip) di folder utama.
+   Isi file tersebut dengan format berikut:
+
+   -------------------------------------------------------
+   BOT_TOKEN=123456:ABC-DefGHIJklmNOPqrsTUVwxyz
+   GEMINI_API_KEY=AIzaSyDxxxx_xxxxxxxxxxxxxxxx
+   ADMIN_ID=123456789
+   -------------------------------------------------------
+   
+   * Ganti nilai di atas dengan data asli milik Anda.
+
+
+[ BAGIAN 3 ] : CARA MENJALANKAN BOT
+------------------------------------------------------------------------
+
+Mode Manual (Testing):
+   Pastikan venv aktif, lalu jalankan perintah:
+
+   $ python main.py
+
+   Jika berhasil, akan muncul pesan: "INFO - Bot is running..."
+
+Mode Docker (Untuk VPS/Production):
+   1. Build Image:
+      $ docker build -t gemini-bot .
+      
+   2. Jalankan Container:
+      $ docker run -d --restart always --env-file .env gemini-bot
+
+
+[ BAGIAN 4 ] : PANDUAN PENGGUNAAN (COMMANDS)
+------------------------------------------------------------------------
+
+A. PERINTAH DASAR
+   /start    : Memulai bot dan melihat status.
+   /help     : Menampilkan daftar bantuan.
+   /reset    : Menghapus ingatan/memori percakapan bot.
+   /credits  : Menampilkan info developer.
+
+B. FITUR AI (MODEL)
+   /model    : Mengganti otak AI.
+               - Mode FLASH: Cepat, hemat, cocok untuk chat santai.
+               - Mode Lite  : Pintar, sangat hemat, cocok gratisan.
+
+C. FITUR ADMIN (KEAMANAN)
+   /public   : Membuka bot agar bisa dipakai semua orang.
+   /private  : Mengunci bot. Hanya ID yang ada di ADMIN_ID yang bisa pakai.
+
+D. CARA INTERAKSI
+   1. Chat Teks
+      Ketik pesan seperti biasa, bot akan membalas.
+   
+   2. Analisa Gambar
+      Kirim gambar (ceklis 'Compress' atau kirim sebagai Photo),
+      lalu tulis pertanyaan di caption.
+      
+   3. Analisa Dokumen
+      Kirim file PDF, TXT, DOCX, atau Coding (PY, PHP).
+      Bot akan membaca isinya.
+      
+   4. Reply Context
+      Anda bisa me-reply gambar yang sudah dikirim sebelumnya 
+      untuk bertanya lebih lanjut tentang gambar tersebut.
+
+
+[ BAGIAN 5 ] : PEMECAHAN MASALAH (TROUBLESHOOTING)
+------------------------------------------------------------------------
+
+MASALAH: "Bot tidak merespon sama sekali"
+SOLUSI : Cek terminal/log. Pastikan tidak ada error koneksi. 
+         Cek apakah token di .env sudah benar.
+
+MASALAH: "Error: Message is too long"
+SOLUSI : Bot sudah dilengkapi fitur pemecah pesan otomatis. 
+         Jika masih error, coba minta rangkuman yang lebih pendek.
+
+MASALAH: "Error File Processing"
+SOLUSI : Pastikan file tidak lebih dari 20MB. 
+         Format yang didukung Gemini: PDF, Image, TXT, CSV, HTML.
+
+========================================================================
+                     COPYRIGHT (C) 2026 - OXYDIUS
+========================================================================
